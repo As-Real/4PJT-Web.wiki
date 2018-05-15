@@ -113,3 +113,89 @@ Retourne un code 200 si l'authentification réussit
 
 
 ## Files & directories
+
+Prefixe de la route : /api/files
+
+### GET /api/files/list
+
+#### Retourne la liste des fichiers/dossiers au sein d'un dossier demandé
+
+Paramètres : 
+
+- id en query : Correspond à l'id de l'utilisateur en base de données
+- path en query : Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer
+##### NOTE : Echapper les  `/` en `%2F`
+
+Exemple : `localhost:3000/api/files/list?id=1&path=%2Fsub%2F`
+
+
+Exemple :
+
+```
+[
+    {
+        "name": "Git schema.vsdx",
+        "path": "/sub/Git schema.vsdx",
+        "type": "unknown"
+    },
+    {
+        "name": "Planning des Sprint.docx",
+        "path": "/sub/Planning des Sprint.docx",
+        "type": "txt"
+    },
+    {
+        "name": "Rapport du Kickoff.docx",
+        "path": "/sub/Rapport du Kickoff.docx",
+        "type": "txt"
+    },
+    {
+        "name": "Routing.vsdx",
+        "path": "/sub/Routing.vsdx",
+        "type": "unknown"
+    },
+    {
+        "name": "sub",
+        "path": "/sub/sub",
+        "type": "folder"
+    },
+    {
+        "name": "Tâches.docx",
+        "path": "/sub/Tâches.docx",
+        "type": "txt"
+    }
+]
+```
+
+
+### POST /api/files/rename
+
+#### Renomme ou déplace un fichier donné
+ 
+
+Renomme le dossier si le path est le même et le nom de fichier différent
+
+Déplace le fichier si le path est différent et le nom de fichier est le même
+
+Renomme et déplace le fichier si le path et le nom sont différents
+
+Paramètres : 
+
+- id en body: Correspond à l'id de l'utilisateur en base de données
+- path en body : Chemin actuel et nom du fichier à modifier
+- newPath en body : Nouveau chemin du fichier
+
+Exemple de body de la requête POST : 
+```
+{
+	"id" : "1",
+	"path" : "/sub/file.json",
+	"newPath" : "/sub/newNameFile.json"
+}
+```
+
+##### NOTE : Pas besoin d'échapper les  `/` en `%2F`
+
+Retourne un code 400 si erreur de paramètres
+
+Retourne un code 200 en cas de réussite
+
