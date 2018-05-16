@@ -1,6 +1,6 @@
 # Routes de l'API
 
-## Users
+## Utilisateurs
 
 Prefixe de la route : /api/users
 
@@ -112,7 +112,7 @@ Retourne un code 200 si l'authentification réussit
 
 
 
-## Files & directories
+## Fichiers
 
 Prefixe de la route : /api/files
 
@@ -198,4 +198,27 @@ Exemple de body de la requête POST :
 Retourne un code 400 si erreur de paramètres
 
 Retourne un code 200 en cas de réussite
+
+
+*Peut être utilisé pour renommer ou déplacer un dossier, mais avec precaution quand aux noms et paths*
+
+
+
+## Dossiers
+
+Prefixe de la route : /api/folders
+
+### POST/api/folders/add
+
+#### Crée un dossier
+
+Paramètres : 
+
+- id en body: Correspond à l'id de l'utilisateur en base de données
+- path en body: Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) dans lequel va être crée le dossier
+- folderName en body: Nom du dossier
+
+Retourne un code 400 si erreur de paramètres
+
+Retourne un code 201 (Created) en cas de réussite
 
