@@ -1,3 +1,16 @@
+# Authentification
+
+L'authentification se fait via passport avec une stratégie Basic.
+
+Il n'y a aucune notion de session au niveau de l'API, c'est à chaque Front (web & mobile) de simuler une session, en gardant en mémoire les informations de l'utilisateur
+
+Chaque requête doit être signée en Basic, deux possibilités :
+ + Soit l'outil utilisé pour requêter gère le basic, il faut alors fournir l'username et le password d'un utilisateur
+ + Soit vous devez le faire à la main, il faut alors signer la requête dans le header
+(pour rappel, il faut mettre `"Basic :" + ((username+password) convertis en base64)` exemple : `Basic YWRtaW46YWRtaW4=` dans le header "Authorization")
+
+Pour faire une session dans un front, requêtez /api/users/auth, si vous recevez une 200 gardez `"Basic :" + ((username+password) convertis en base64)` en mémoire et envoyez le à chaque requête
+
 # Routes de l'API
 
 ## Utilisateurs
