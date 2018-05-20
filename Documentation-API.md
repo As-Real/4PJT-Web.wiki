@@ -150,7 +150,9 @@ On aura
 Paramètres : 
 
 - id en query : Correspond à l'id de l'utilisateur en base de données
-- path en query : Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer
+- path en query : Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer. **/!\  Doit donc être le chemin d'un dossier**
+
+
 ##### NOTE : Echapper les  `/` en `%2F`
 
 Exemple : `localhost:3000/api/files/list?id=1&path=%2Fsub%2F`
@@ -208,8 +210,8 @@ Renomme et déplace le fichier si le path et le nom sont différents
 Paramètres : 
 
 - id en body: Correspond à l'id de l'utilisateur en base de données
-- path en body : Chemin actuel et nom du fichier à modifier
-- newPath en body : Nouveau chemin du fichier
+- path en body : Chemin actuel et nom du fichier à modifier *avec le nom du fichier*
+- newPath en body : Nouveau chemin du fichier *avec le nom du fichier*
 
 Exemple de body de la requête POST : 
 ```
@@ -230,6 +232,55 @@ Retourne un code 200 en cas de réussite
 *Peut être utilisé pour renommer ou déplacer un dossier, mais avec precaution quand aux noms et paths*
 
 
+### POST ou GET /api/files/download
+
+#### Permet de télécharger un fichier demandé
+
+Paramètres : 
+
+##### GET
+- id en query : Correspond à l'id de l'utilisateur en base de données
+- path en query : Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer, *avec le nom du fichier*, 
+
+Echapper les  `/` en `%2F`
+
+Exemple : `localhost:3000/api/files/download?id=1&path=%2Fsub%2Fdocument.txt`
+
+##### POST
+- id en body: Correspond à l'id de l'utilisateur en base de données
+- path en body : Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer, *avec le nom du fichier*
+
+Pas besoin d'échapper les  `/` en `%2F`
+
+Exemple de body de la requête POST : 
+```
+{
+	"id" : "1",
+	"path" : "/sub/document.txt"
+}
+```
+
+
+Retourne un fichier du type demandé
+
+
+### POST/api/files/upload
+
+#### Permet d'upload un fichier fourni
+
+Paramètres : 
+
+- id en body : Correspond à l'id de l'utilisateur en base de données
+- path en body: Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer, *sans le nom du fichier*
+- incoming en body/file : Fichier à envoyer. Note : Cela peut être géré différemment selon l'outil qui envoie la requête. Peut être réalisé avec une requête en `multipart/form-data`
+
+Exemple de body de la requête POST : 
+```
+{
+	"id" : "1",
+	"path" : "/sub/",
+}
+```
 
 ## Dossiers
 
@@ -242,7 +293,7 @@ Prefixe de la route : /api/folders
 Paramètres : 
 
 - id en body: Correspond à l'id de l'utilisateur en base de données
-- path en body: Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) dans lequel va être crée le dossier
+- path en body: Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) dans lequel va être crée le dossier *sans le nom du dossier à créer*
 - folderName en body: Nom du dossier
 
 Retourne un code 400 si erreur de paramètres
