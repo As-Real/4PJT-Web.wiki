@@ -108,7 +108,7 @@ Paramètres :
 
 Retourne un code 401 si l'authentification échoue
 
-Retourne un code 200 si l'authentification réussit
+Retourne l'id de l'utilisateur si l'authentification réussit
 
 
 
