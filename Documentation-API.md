@@ -116,6 +116,33 @@ Retourne l'id de l'utilisateur si l'authentification réussit
 
 Prefixe de la route : /api/files
 
+Note : Toutes les routes de dossier/fichier ont un comportement commun : 
+
+Le dossier de stockage de chaque utilisateur est un dossier ayant pour nom son id, à la racine précisée dans `/config/default.json`  
+
+Lorsqu'il faut chercher un fichier/dossier, le chemin sera construit
+
++ configPath (chemin racine contenu dans  le fichier de config `/config/default.json` sous la clé `storage.path`)
+
++ id de l'utilisateur (id correspondant à l'utilisateur qui effectue la requête, pour l'instant sous le parametre id de la requête)
+
++ path (chemin fourni en paramètre de la requête) 
+
+
+Exemple :
+
++ configPath = `E:/Cours/4PJT/Test`
+
++ id = `1`
+
++ path = `/dossier/sousdossier`
+
+On aura 
+
+`E:/Cours/4PJT/Test/1/dossier/sousdossier`
+
+
+
 ### GET /api/files/list
 
 #### Retourne la liste des fichiers/dossiers au sein d'un dossier demandé
