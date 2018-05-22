@@ -21,6 +21,8 @@ Prefixe de la route : /api/users
 
 #### Retourne la liste complète des utilisateurs
 
++ L'utilisateur doit être admin
+
 Paramètres : Aucun
 
 Exemple :
@@ -31,13 +33,15 @@ Exemple :
         "id": 1,
         "name": "admin",
         "username": "admin",
-        "password": "admin"
+        "password": "admin",
+        "isAdmin": true
     },
     {
         "id": 2,
         "name": "aaa",
         "username": "aaa",
-        "password": "aaaa"
+        "password": "aaaa",
+        "isAdmin": false
     }
 ]
 
@@ -47,6 +51,8 @@ Exemple :
 ### GET /api/users/:id
 
 #### Retourne l'utilisateur avec l'id demandé
+
++ L'utilisateur doit être admin
 
 Paramètres : 
 
@@ -60,7 +66,8 @@ Exemple :
         "id": 1,
         "name": "admin",
         "username": "admin",
-        "password": "admin"
+        "password": "admin",
+        "isAdmin": true
     }
 ]
 
@@ -85,6 +92,8 @@ Retourne un code 201 en cas de réussite
 ### DELETE /api/users/:id
 
 #### Supprime un utilisateur (via son id)
+
++ L'utilisateur doit être admin
 
 Paramètres : 
 
@@ -137,7 +146,7 @@ Lorsqu'il faut chercher un fichier/dossier, le chemin sera construit
 
 + configPath (chemin racine contenu dans  le fichier de config `/config/default.json` sous la clé `storage.path`)
 
-+ id de l'utilisateur (id correspondant à l'utilisateur qui effectue la requête, pour l'instant sous le parametre id de la requête)
++ id de l'utilisateur (id correspondant à l'utilisateur qui effectue la requête, récupéré depuis les données servant à authentifier un utilisateur)
 
 + path (chemin fourni en paramètre de la requête) 
 
@@ -162,7 +171,6 @@ On aura
 
 Paramètres : 
 
-- id en query : Correspond à l'id de l'utilisateur en base de données
 - path en query : Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer. **/!\  Doit donc être le chemin d'un dossier**
 
 
@@ -222,7 +230,6 @@ Renomme et déplace le fichier si le path et le nom sont différents
 
 Paramètres : 
 
-- id en body: Correspond à l'id de l'utilisateur en base de données
 - path en body : Chemin actuel et nom du fichier à modifier *avec le nom du fichier*
 - newPath en body : Nouveau chemin du fichier *avec le nom du fichier*
 
@@ -252,7 +259,7 @@ Retourne un code 200 en cas de réussite
 Paramètres : 
 
 ##### GET
-- id en query : Correspond à l'id de l'utilisateur en base de données
+
 - path en query : Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer, *avec le nom du fichier*, 
 
 Echapper les  `/` en `%2F`
@@ -260,7 +267,7 @@ Echapper les  `/` en `%2F`
 Exemple : `localhost:3000/api/files/download?id=1&path=%2Fsub%2Fdocument.txt`
 
 ##### POST
-- id en body: Correspond à l'id de l'utilisateur en base de données
+
 - path en body : Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer, *avec le nom du fichier*
 
 Pas besoin d'échapper les  `/` en `%2F`
@@ -283,7 +290,6 @@ Retourne un fichier du type demandé
 
 Paramètres : 
 
-- id en body : Correspond à l'id de l'utilisateur en base de données
 - path en body: Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) du dossier à explorer, *sans le nom du fichier*
 - incoming en body/file : Fichier à envoyer. Note : Cela peut être géré différemment selon l'outil qui envoie la requête. Peut être réalisé avec une requête en `multipart/form-data`
 
@@ -305,7 +311,6 @@ Prefixe de la route : /api/folders
 
 Paramètres : 
 
-- id en body: Correspond à l'id de l'utilisateur en base de données
 - path en body: Chemin relatif (`/` étant la racine du dossier privé de l'utilisateur) dans lequel va être crée le dossier *sans le nom du dossier à créer*
 - folderName en body: Nom du dossier
 
